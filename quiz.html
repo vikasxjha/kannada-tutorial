@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learn Kannada - Quiz</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <h2>Learn Kannada</h2>
+        </div>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="lessons.html" class="nav-link">Lessons</a>
+          </li>
+          <li class="nav-item">
+            <a href="flashcards.html" class="nav-link">Flashcards</a>
+          </li>
+          <li class="nav-item">
+            <a href="quiz.html" class="nav-link active">Quiz</a>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About</a>
+          </li>
+        </ul>
+        <div class="hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="container">
+        <h1 class="page-title">Kannada Quiz</h1>
+
+        <div id="quiz-start" class="quiz-section">
+          <div class="quiz-intro">
+            <h2>Test Your Kannada Knowledge!</h2>
+            <p>Choose a quiz category to begin your assessment:</p>
+
+            <div class="quiz-categories">
+              <div class="category-card" data-category="alphabets">
+                <div class="category-icon">🔤</div>
+                <h3>Alphabets</h3>
+                <p>Test your knowledge of Kannada letters</p>
+                <div class="difficulty-badge">Beginner</div>
+              </div>
+              <div class="category-card" data-category="numbers">
+                <div class="category-icon">🔢</div>
+                <h3>Numbers</h3>
+                <p>Practice Kannada numbers 1-10</p>
+                <div class="difficulty-badge">Beginner</div>
+              </div>
+              <div class="category-card" data-category="greetings">
+                <div class="category-icon">👋</div>
+                <h3>Greetings</h3>
+                <p>Common greetings and polite expressions</p>
+                <div class="difficulty-badge">Intermediate</div>
+              </div>
+              <div class="category-card" data-category="phrases">
+                <div class="category-icon">💬</div>
+                <h3>Common Phrases</h3>
+                <p>Everyday phrases and expressions</p>
+                <div class="difficulty-badge">Intermediate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="quiz-game" class="quiz-section hidden">
+          <div class="quiz-header">
+            <div class="quiz-progress">
+              <span
+                >Question <span id="current-question">1</span> of
+                <span id="total-questions">5</span></span
+              >
+              <div class="progress-bar">
+                <div class="progress-fill" id="quiz-progress-fill"></div>
+              </div>
+            </div>
+            <div class="quiz-score">
+              Score: <span id="current-score">0</span>
+            </div>
+          </div>
+
+          <div class="question-container">
+            <h2 id="question-text" class="question-text">
+              What does "ನಮಸ್ಕಾರ" mean in English?
+            </h2>
+
+            <div class="options-container">
+              <button class="option-btn" data-option="0">
+                <span class="option-letter">A</span>
+                <span class="option-text">Hello</span>
+              </button>
+              <button class="option-btn" data-option="1">
+                <span class="option-letter">B</span>
+                <span class="option-text">Goodbye</span>
+              </button>
+              <button class="option-btn" data-option="2">
+                <span class="option-letter">C</span>
+                <span class="option-text">Thank you</span>
+              </button>
+              <button class="option-btn" data-option="3">
+                <span class="option-letter">D</span>
+                <span class="option-text">Good morning</span>
+              </button>
+            </div>
+
+            <div id="feedback" class="feedback hidden">
+              <div class="feedback-content">
+                <div class="feedback-icon">✓</div>
+                <div class="feedback-text">
+                  <strong>Correct!</strong>
+                  <p>ನಮಸ್ಕಾರ (namaskara) means "Hello" in Kannada.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-controls">
+              <button id="next-question-btn" class="btn btn-primary hidden">
+                Next Question
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="quiz-results" class="quiz-section hidden">
+          <div class="results-container">
+            <h2>Quiz Complete! 🎉</h2>
+
+            <div class="score-display">
+              <div class="final-score">
+                <span id="final-score">0</span> /
+                <span id="final-total">5</span>
+              </div>
+              <div class="score-percentage" id="score-percentage">0%</div>
+            </div>
+
+            <div class="performance-feedback">
+              <div class="performance-icon" id="performance-icon">🎯</div>
+              <h3 id="performance-title">Good Job!</h3>
+              <p id="performance-message">
+                You're making great progress in learning Kannada!
+              </p>
+            </div>
+
+            <div class="results-actions">
+              <button id="retake-quiz-btn" class="btn btn-secondary">
+                Retake Quiz
+              </button>
+              <button id="new-quiz-btn" class="btn btn-primary">
+                Try Different Category
+              </button>
+              <a href="lessons.html" class="btn btn-outline"
+                >Continue Learning</a
+              >
+            </div>
+
+            <div class="quiz-stats">
+              <div class="stat-item">
+                <div class="stat-number" id="correct-answers">0</div>
+                <div class="stat-label">Correct</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number" id="incorrect-answers">0</div>
+                <div class="stat-label">Incorrect</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number" id="time-taken">0s</div>
+                <div class="stat-label">Time</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2025 Learn Kannada. Made with ❤️ for language learners.</p>
+      </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/quiz.js"></script>
+  </body>
+</html>
